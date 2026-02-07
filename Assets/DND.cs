@@ -30,7 +30,10 @@ public class DND : MonoBehaviour
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
+    
     {
+
+        int mainValue = 0;
         if (strengthMod <= -5 || strengthMod >= 5 || dexMod <= -5 || dexMod >= 5)
         {
             Debug.Log("Modifiers are only between -5 and 5. Change Modifiers");
@@ -49,20 +52,32 @@ public class DND : MonoBehaviour
             //random number generator for the enemy AC, it generates a random number between 10 and 20 inclusive
 
             if (finesseWeapon == true)
-            {
-                randomNumber += dexMod + proficiencyBonus;
-            }
-            //if finesseWeapon = true, then the dexMod will add onto the proficiency bonus
+
+                if (dexMod > strengthMod)
+                {
+                    randomNumber += dexMod + proficiencyBonus;
+                    mainValue = dexMod; 
+                }
+                //if finesseWeapon = true, then the dexMod will add onto the proficiency bonus
+                else
+                {
+                    randomNumber += strengthMod + proficiencyBonus;
+                    mainValue = strengthMod;
+                }
+                //if finesseWEapon = false, then the strengthMod will add onto the proficiency bonus
+
             else
             {
                 randomNumber += strengthMod + proficiencyBonus;
+                mainValue = strengthMod;
             }
-            //if finesseWEapon = false, then the strengthMod will add onto the proficiency bonus
-
-
+            //defaults into using the strengthMod if finesseWeapon = false
 
             Debug.Log("Enemy AC is " +randomAC);
             //Enemy armor is shown
+
+            Debug.Log(characterName + " has a total attack modifier of " + (proficiencyBonus + mainValue));
+            //Proficiency bonus is shown
 
             Debug.Log("Total attack roll is " + randomNumber);
             //Total attack roll is shown

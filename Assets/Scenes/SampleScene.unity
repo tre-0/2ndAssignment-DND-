@@ -277,9 +277,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   characterName: SJ
-  proficiencyBonus: 6
+  proficiencyBonus: 3
   finesseWeapon: 0
-  strengthMod: 10
+  strengthMod: 2
   dexMod: -2
 --- !u!114 &330585549
 MonoBehaviour:
