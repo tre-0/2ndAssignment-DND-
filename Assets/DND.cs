@@ -76,7 +76,7 @@ public class DND : MonoBehaviour
             Debug.Log("Enemy AC is " +randomAC);
             //Enemy armor is shown
 
-            Debug.Log(characterName + " has a total attack modifier of " + (proficiencyBonus + mainValue));
+            Debug.Log(characterName + " has a total attack modifier of " + "+"(proficiencyBonus + mainValue));
             //Proficiency bonus is shown
 
             Debug.Log("Total attack roll is " + randomNumber);
